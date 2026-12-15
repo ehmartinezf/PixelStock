@@ -23,3 +23,6 @@ Route::get('/empleats/departament/{departament}', [EmpleatController::class, 'pe
     ->name('empleats.departament');
 
 Route::get('/productes', [ProducteController::class, 'index'])->name('productes.index');
+
+Route::get('/productes/plataforma/{plataforma}',[ProducteController::class, 'perPlataforma'])
+    ->name('productes.plataforma');
