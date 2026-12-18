@@ -1,7 +1,8 @@
 @extends('layouts.app')
 
 @section('content')
-    <h1 class="h3">Productes @isset($plataforma) de {{ $plataforma->value }}@endisset</h1>
+    <h1 class="h3">Productes @isset($plataforma) de {{ $plataforma->value }} @endisset
+        @isset($categoria) de {{ $categoria->nom }} @endisset</h1>
     <p class="text-muted">{{ $productes->count() }} productes</p>
 
     <table class="table table-striped bg-white">
@@ -10,6 +11,7 @@
             <th>SKU</th>
             <th>Nom</th>
             <th>Plataforma</th>
+            <th>Categoria</th>
             <th class="text-end">Preu_venda</th>
         </tr>
         </thead>
@@ -19,11 +21,18 @@
                 <td>{{ $producte->sku }}</td>
                 <td>{{$producte->nom}}</td>
                 <td>{{ $producte->plataforma->value }}</td>
+                <td>
+                    @if($producte->categoria)
+                        <a href="{{route('categories.categoria', $producte->categoria)}}">{{$producte->categoria->nom}}</a>
+                    @else
+                        -
+                    @endif
+                </td>
                 <td class="text-end">{{ number_format($producte->preu_venda, 2, ',', '.') }} €</td>
             </tr>
         @empty
             <tr>
-                <td colspan="4" class="text-muted">No hi ha cap producte.</td>
+                <td colspan="5" class="text-muted">No hi ha cap producte.</td>
             </tr>
         @endforelse
         </tbody>
